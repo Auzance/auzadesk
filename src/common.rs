@@ -2533,10 +2533,26 @@ pub fn rustdesk_interval(i: Interval) -> ThrottledInterval {
     ThrottledInterval::new(i)
 }
 
+pub fn apply_company_branding() {
+    *config::APP_NAME.write().unwrap() = "AuzaDesk".to_owned();
+    *config::PROD_RENDEZVOUS_SERVER.write().unwrap() = "auzanas.synology.me".to_owned();
+    let mut overwrite = config::OVERWRITE_SETTINGS.write().unwrap();
+    overwrite.insert(
+        "custom-rendezvous-server".to_owned(),
+        "auzanas.synology.me".to_owned(),
+    );
+    overwrite.insert(
+        "key".to_owned(),
+        "lKwD0gB9YzAQZanUtagS1upPzQ7l29fFQovnFVViqFY=".to_owned(),
+    );
+}
+
 pub fn load_custom_client() {
+    apply_company_branding();
     #[cfg(debug_assertions)]
     if let Ok(data) = std::fs::read_to_string("./custom.txt") {
         read_custom_client(data.trim());
+        apply_company_branding();
         return;
     }
     let Some(path) = std::env::current_exe().map_or(None, |x| x.parent().map(|x| x.to_path_buf()))
@@ -2552,6 +2568,7 @@ pub fn load_custom_client() {
             return;
         };
         read_custom_client(&data.trim());
+        apply_company_branding();
     }
 }
 

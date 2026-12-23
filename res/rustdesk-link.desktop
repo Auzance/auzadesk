@@ -1,11 +1,11 @@
 [Desktop Entry]
-Name=RustDesk
+Name=AuzaDesk
 NoDisplay=true
-MimeType=x-scheme-handler/rustdesk;
-TryExec=rustdesk
-Exec=rustdesk %u
-Icon=rustdesk
+MimeType=x-scheme-handler/auzadesk;
+TryExec=AuzaDesk
+Exec=AuzaDesk %u
+Icon=auzadesk
 Terminal=false
 Type=Application
 StartupNotify=false
-StartupWMClass=rustdesk
+StartupWMClass=AuzaDesk

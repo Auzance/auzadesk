@@ -53,7 +53,9 @@ fn initialize(app_dir: &str, custom_client_config: &str) {
     if custom_client_config.is_empty() {
         crate::load_custom_client();
     } else {
+        crate::common::apply_company_branding();
         crate::read_custom_client(custom_client_config);
+        crate::common::apply_company_branding();
     }
     #[cfg(target_os = "android")]
     {
@@ -3100,6 +3102,7 @@ pub mod server_side {
         log::debug!("startServer from jvm");
         // Started at boot, the service runs without the Flutter side and its `initialize`.
         crate::common::init_sodium();
+        crate::common::apply_company_branding();
         let mut env = env;
         if let Ok(app_dir) = env.get_string(&app_dir) {
             *config::APP_DIR.write().unwrap() = app_dir.into();
@@ -3115,6 +3118,7 @@ pub mod server_side {
                 crate::read_custom_client(&custom_client_config);
             }
         }
+        crate::common::apply_company_branding();
         std::thread::spawn(move || start_server(true));
     }
 
